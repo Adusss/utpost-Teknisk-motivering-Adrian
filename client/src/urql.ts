@@ -4,5 +4,7 @@ import { Client, cacheExchange, fetchExchange } from '@urql/vue'
 // skickar /graphql vidare till API:et.
 export const client = new Client({
   url: '/graphql',
+  // urql skickar frågor som GET som standard. Vi vill ha POST, som resten av appen.
+  preferGetMethod: false,
   exchanges: [cacheExchange, fetchExchange],
 })
