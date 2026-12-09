@@ -80,6 +80,7 @@ Vi har ett workflow som körs på alla pull requests till main, se [pipeline](./
 
 Verifiera att allt fungerar lokalt innan du pushar:
 
+
 ```bash
 npm run lint && \
 npm run typecheck && \
@@ -101,7 +102,23 @@ npm run format
 
 Migreringen läser turer och mätpunkter från Postgres och skriver ett MongoDB-dokument per tur. Postgres-data behålls för verifiering.
 
-Kör från repots rot:
+Kör lokalt från repots rot i PowerShell:
+
+```powershell
+$env:MONGO_URL = 'mongodb://localhost:27017/utpost'
+npm run migrate:logs
+npm run migrate:logs
+```
+
+På macOS/Linux:
+
+```sh
+export MONGO_URL=mongodb://localhost:27017/utpost
+npm run migrate:logs
+npm run migrate:logs
+```
+
+Med Docker Compose:
 
 ```sh
 docker compose up --build -d postgres mongo api
