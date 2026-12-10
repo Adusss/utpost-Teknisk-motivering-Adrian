@@ -46,6 +46,8 @@ services:
       dockerfile: client/Dockerfile
     ports:
       - "3001:80"
+    environment:
+      API_UPSTREAM: "${API_UPSTREAM:-api:4000}"
     depends_on:
       - api
 
